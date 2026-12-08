@@ -1,14 +1,16 @@
 class Solution:
     def removeOuterParentheses(self, s: str) -> str:
-        stack=[]
+        level=-1
         ans=""
         for i in range(len(s)):
             if s[i]=="(":
-                stack.append(s[i])
-                if len(stack)>1:
+                level+=1
+                if level:
                     ans+=s[i]
+                
             else:
-                if len(stack)>1:
+                
+                if level:
                     ans+=s[i]
-                stack.pop()
+                level-=1
         return ans
